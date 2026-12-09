@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k,m$ be nonnegative integers, set $q=2^k-1$ and $n=2^m q$, and assume $3\\nmid q$.",
+      "id": "mersenne-family",
+      "lean_fragment": "∀ (k m : ℕ), (¬ 3 ∣ 2 ^ k - 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Consider Rule 150 on a cycle of $n$ sites over $\\mathbb F_2$, with multiplier $G(X)=1+X+X^{n-1}$.",
+      "id": "periodic-multiplier",
+      "lean_fragment": "noncomputable def BojicRule150Target.multiplier (n : ℕ) :\n    BojicRule150Target.P := 1 + X + X ^ (n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every distinct monic irreducible factor $f$ of $X^q-1$ other than $X+1$, let $R_f=\\mathbb F_2[X]/(f^{2^m})$",
+      "id": "primary-factors",
+      "lean_fragment": "noncomputable def BojicRule150Target.factors (q : ℕ) : Finset BojicRule150Target.P :=\n  (normalizedFactors (BojicRule150Target.cycle q)).toFinset\n\n/-- The distinct monic irreducible factors of `X ^ q - 1` other than `X + 1`. -/\nnoncomputable def BojicRule150Target.nontrivialFactors (q : ℕ) : Finset BojicRule150Target.P :=\n  (BojicRule150Target.factors q).erase (X + 1)\n\nabbrev BojicRule150Target.Local (f : BojicRule150Target.P) (m : ℕ) :=\n  BojicRule150Target.Mod (f ^ (2 ^ m))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "write the image of $G$ in $R_f$ as $u_f(1+\\nu_f)$, where $u_f$ is the odd-order unit and $\\nu_f$ is nilpotent and reduces to zero modulo $f$.",
+      "id": "odd-order-part",
+      "lean_fragment": "noncomputable def BojicRule150Target.semisimplePart (k m : ℕ) (f : BojicRule150Target.P) :\n    BojicRule150Target.Local f m :=\n  BojicRule150Target.localMultiplier (2 ^ m * (2 ^ k - 1)) f m ^ ((2 ^ k) ^ m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $m_f$ for the multiplicative order of $u_f$ in $R_f^\\times$.",
+      "id": "multiplicative-orders",
+      "lean_fragment": "fun f => orderOf (BojicRule150Target.semisimplePart k m f)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $\\operatorname{lcm}_{f} m_f=q$ hold for every such $k,m$?",
+      "id": "lcm-equality",
+      "lean_fragment": "(BojicRule150Target.nontrivialFactors (2 ^ k - 1)).lcm\n        (fun f => orderOf (BojicRule150Target.semisimplePart k m f)) = 2 ^ k - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $q=1$ this index set is empty, with LCM $1$.",
+      "id": "empty-lcm",
+      "lean_fragment": "(BojicRule150Target.factors q).erase (X + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d90877aa4c0cc094e6c4b4f01a8b99620bc5fe17",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition gives the exact local semisimple-order LCM for all admissible k and m. Combined with Theorem 8.19, it yields maximal period 2^m q for q > 1.",
+      "credit": "Ana Bojić posed the identity in arXiv:2611.33216v1, §2.3, p. 5. Her Theorems 8.8 and 8.19 supply the local decomposition and the global formula, and Example 9.2 computes n = 7. The paper credits Kaneko for the exponent bound and its attainment on the k = 3 family. TrureTuring's semisimpleOrder_lcm at 837f9c718ae0607cf45876459311ba4677717d22 proves the universal local identity.",
+      "motivation": "Bojić asks whether the odd part in the maximal-period formula simplifies to q for reversible cyclic Rule 150 when q is a Mersenne number.",
+      "statement": "Let $k,m$ be nonnegative integers, set $q=2^k-1$ and $n=2^m q$, and assume $3\\nmid q$. Consider Rule 150 on a cycle of $n$ sites over $\\mathbb F_2$, with multiplier $G(X)=1+X+X^{n-1}$. For every distinct monic irreducible factor $f$ of $X^q-1$ other than $X+1$, let $R_f=\\mathbb F_2[X]/(f^{2^m})$ and write the image of $G$ in $R_f$ as $u_f(1+\\nu_f)$, where $u_f$ is the odd-order unit and $\\nu_f$ is nilpotent and reduces to zero modulo $f$. Write $m_f$ for the multiplicative order of $u_f$ in $R_f^\\times$.\n\nDoes $\\operatorname{lcm}_{f} m_f=q$ hold for every such $k,m$?",
+      "title": "Bojić’s local semisimple-order identity for Rule 150 with a Mersenne odd part"
+    },
+    "zh": {
+      "contribution": "冻结命题对每组满足条件的 k 与 m 给出局部半单阶的精确最小公倍数。在 q 大于 1 的情形，将该恒等式代入定理 8.19 得到最大周期 2^m q。",
+      "credit": "Ana Bojić 在 arXiv:2611.33216v1 第 5 页第 2.3 节提出该恒等式。她的定理 8.8 和 8.19 分别给出局部分解和全局公式，例 9.2 计算 n = 7。该文引述 Kaneko 给出的指数上界及其在 k = 3 族上的达到性。完整局部恒等式的形式化证明是 TrureTuring 固定提交 837f9c718ae0607cf45876459311ba4677717d22 中的 semisimpleOrder_lcm。",
+      "motivation": "Bojić 询问环形规则 150 在可逆且奇数部分 q 为梅森数时，其最大周期公式中的局部半单阶最小公倍数是否等于 q。",
+      "statement": "设 $k,m$ 为非负整数，令 $q=2^k-1$、$n=2^m q$，并假设 $3\\nmid q$。考虑 $\\mathbb F_2$ 上有 $n$ 个格点的环形规则 150，其乘子为 $G(X)=1+X+X^{n-1}$。对 $X^q-1$ 除 $X+1$ 外的每个不同的首一不可约因子 $f$，令 $R_f=\\mathbb F_2[X]/(f^{2^m})$，把 $G$ 在 $R_f$ 中的像分解为 $u_f(1+\\nu_f)$，其中 $u_f$ 是奇数阶单位，$\\nu_f$ 幂零且模 $f$ 为零。记 $u_f$ 在 $R_f^\\times$ 中的乘法阶为 $m_f$。\n\n是否对每组这样的 $k,m$ 都有 $\\operatorname{lcm}_{f} m_f=q$？",
+      "title": "Bojić 的规则 150 局部半单阶恒等式（奇数部分为梅森数）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-090138-F122-BojicRule150LocalSemisimpleOrderLCM",
+  "review_scope": {
+    "boundary_cases": "The hypothesis excludes k = 0. For k = 1 the empty LCM is one as in Remark 8.20. For m = 0 each primary quotient is its residue field and its semisimple part is the full local multiplier.",
+    "correspondence": {
+      "conclusion": "The LCM of the odd multiplicative orders of the local semisimple parts is exactly q = 2^k-1 for every admissible pair k, m.",
+      "correspondence": "The primary factor definitions agree directly. The specified power yields the unique odd-order unit since it is divisible by 2^m and congruent to one modulo q. Reduction preserves the order of that unit.",
+      "definitions": "The polynomial ring is over ZMod 2. The actual cyclic multiplier is 1+X+X^(n-1). The local rings are quotients by the factors of X^q-1 raised to 2^m, with X+1 omitted from the LCM.",
+      "hypotheses": "The variables k and m are natural numbers. The condition 3 ∤ 2^k-1 ensures positive odd q and is equivalent to the paper's 3 ∤ n.",
+      "reviewer": "site-review-qhbGl_QMNcYcU-ZslSGF-9gzYd3CBwd98CJkNgCRSCg",
+      "scope": "The registration covers the local Mersenne identity in §2.3. Theorem 8.19 uses the local LCM for q > 1 and gives a separate global formula for q = 1. The §11 research directions concern other questions.",
+      "source_statement": "Ana Bojić, arXiv:2611.33216v1, §2.3, p. 5, in the paragraph starting “Kaneko’s (6) result is, in this respect, an elementary special case.” Theorem 8.19 names the orders used in the local equality."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib and defines its polynomial and quotient data in place. Propositions 8.1–8.2 and Theorems 4.7, 5.2, 8.4 and 8.8 justify the source correspondence. The pinned TrureTuring module supplies the proof.",
+    "domains": "k, m, q, n and the orders are natural numbers. Each indexed factor is a monic polynomial over the field of two elements, and each local multiplier is an element of its primary quotient.",
+    "nonvacuity": "At k = 3 and m = 0 the cycle has n = 7 sites, and both listed cubic factors contribute order seven in Example 9.2. The same k with m = 1 also tests a primary thickness greater than one.",
+    "preparer": "site-publication-d90877aa4c0cc094e6c4b4f01a8b99620bc5fe17",
+    "reviewer": "site-review-qhbGl_QMNcYcU-ZslSGF-9gzYd3CBwd98CJkNgCRSCg",
+    "source_sha256": "a8d7f63f8b6453eeb2864bd06cc63166b3107c1d3f27527f5c3adb7ff8c16896",
+    "target_digest": "23b169a6f0e81f4fc1295c0e605fe21fe14b4f932436597dc322f114d351c2b2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ana Bojić"
+    ],
+    "locator": "arXiv:2611.33216v1, §2.3, p. 5, the paragraph beginning “Kaneko’s (6) result is, in this respect, an elementary special case,” specifically its sentence on lcm(m₂, …, mᵣ) for q = 2ᵏ − 1.",
+    "path": "README.md",
+    "prior_credit": "Ana Bojić posed the local identity in §2.3 and proved the global formula in Theorem 8.19. As reported in §2.2, Y. Kaneko had established the period bound on this family and its attainment for k = 3. Example 9.2 evaluates n = 7. TrureTuring’s semisimpleOrder_lcm proves the full local identity at the cited commit.",
+    "revision": "d90877aa4c0cc094e6c4b4f01a8b99620bc5fe17",
+    "sha256": "a8d7f63f8b6453eeb2864bd06cc63166b3107c1d3f27527f5c3adb7ff8c16896"
+  },
+  "source_digest": "a8d7f63f8b6453eeb2864bd06cc63166b3107c1d3f27527f5c3adb7ff8c16896",
+  "sources": {
+    "README.md": {
+      "sha256": "a8d7f63f8b6453eeb2864bd06cc63166b3107c1d3f27527f5c3adb7ff8c16896"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial UniqueFactorizationMonoid\n\nabbrev BojicRule150Target.P := Polynomial (ZMod 2)\n\nabbrev BojicRule150Target.Mod (f : BojicRule150Target.P) :=\n  BojicRule150Target.P ⧸ Ideal.span {f}\n\nnoncomputable def BojicRule150Target.project (f : BojicRule150Target.P) :\n    BojicRule150Target.P →+* BojicRule150Target.Mod f :=\n  Ideal.Quotient.mk _\n\nnoncomputable def BojicRule150Target.cycle (q : ℕ) : BojicRule150Target.P := X ^ q - 1\n\nnoncomputable def BojicRule150Target.multiplier (n : ℕ) :\n    BojicRule150Target.P := 1 + X + X ^ (n - 1)\n\nnoncomputable def BojicRule150Target.factors (q : ℕ) : Finset BojicRule150Target.P :=\n  (normalizedFactors (BojicRule150Target.cycle q)).toFinset\n\n/-- The distinct monic irreducible factors of `X ^ q - 1` other than `X + 1`. -/\nnoncomputable def BojicRule150Target.nontrivialFactors (q : ℕ) : Finset BojicRule150Target.P :=\n  (BojicRule150Target.factors q).erase (X + 1)\n\nabbrev BojicRule150Target.Local (f : BojicRule150Target.P) (m : ℕ) :=\n  BojicRule150Target.Mod (f ^ (2 ^ m))\n\nnoncomputable def BojicRule150Target.localMultiplier (n : ℕ) (f : BojicRule150Target.P) (m : ℕ) :\n    BojicRule150Target.Local f m :=\n  BojicRule150Target.project (f ^ (2 ^ m)) (BojicRule150Target.multiplier n)\n\n/-- The power selecting the odd-order part of the local multiplier when `3 ∤ 2 ^ k - 1`. -/\nnoncomputable def BojicRule150Target.semisimplePart (k m : ℕ) (f : BojicRule150Target.P) :\n    BojicRule150Target.Local f m :=\n  BojicRule150Target.localMultiplier (2 ^ m * (2 ^ k - 1)) f m ^ ((2 ^ k) ^ m)\n\n/-- Ana Bojić, arXiv:2611.33216v1, §2.3, p. 5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k m : ℕ), (¬ 3 ∣ 2 ^ k - 1) →\n    (BojicRule150Target.nontrivialFactors (2 ^ k - 1)).lcm\n        (fun f => orderOf (BojicRule150Target.semisimplePart k m f)) = 2 ^ k - 1\n",
+    "state": "preparing",
+    "target_digest": "23b169a6f0e81f4fc1295c0e605fe21fe14b4f932436597dc322f114d351c2b2"
+  },
+  "target_id": "proposition"
+}
