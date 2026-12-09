@@ -24,6 +24,30 @@
           "value": "该恒等式确定了 Bojić 全局阶公式在满足可逆条件的梅森数族上的奇数因子。当 $q>1$ 时，代入定理 8.19 得到精确的最大周期 $2^m q$。"
         }
       },
+      "review": {
+        "boundary_cases": "The hypothesis excludes k = 0. For k = 1 the empty LCM is one as in Remark 8.20. For m = 0 each primary quotient is its residue field and its semisimple part is the full local multiplier.",
+        "correspondence": {
+          "conclusion": "The LCM of the odd multiplicative orders of the local semisimple parts is exactly q = 2^k-1 for every admissible pair k, m.",
+          "correspondence": "The primary factor definitions agree directly. The specified power yields the unique odd-order unit since it is divisible by 2^m and congruent to one modulo q. Reduction preserves the order of that unit.",
+          "definitions": "The polynomial ring is over ZMod 2. The actual cyclic multiplier is 1+X+X^(n-1). The local rings are quotients by the factors of X^q-1 raised to 2^m, with X+1 omitted from the LCM.",
+          "hypotheses": "The variables k and m are natural numbers. The condition 3 ∤ 2^k-1 ensures positive odd q and is equivalent to the paper's 3 ∤ n.",
+          "reviewer": "site-review-qhbGl_QMNcYcU-ZslSGF-9gzYd3CBwd98CJkNgCRSCg",
+          "scope": "The registration covers the local Mersenne identity in §2.3. Theorem 8.19 uses the local LCM for q > 1 and gives a separate global formula for q = 1. The §11 research directions concern other questions.",
+          "source_statement": "Ana Bojić, arXiv:2611.33216v1, §2.3, p. 5, in the paragraph starting “Kaneko’s (6) result is, in this respect, an elementary special case.” Theorem 8.19 names the orders used in the local equality."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib and defines its polynomial and quotient data in place. Propositions 8.1–8.2 and Theorems 4.7, 5.2, 8.4 and 8.8 justify the source correspondence. The pinned TrureTuring module supplies the proof.",
+        "domains": "k, m, q, n and the orders are natural numbers. Each indexed factor is a monic polynomial over the field of two elements, and each local multiplier is an element of its primary quotient.",
+        "evidence": {
+          "audit_sha256": "67842a763becd39b6a616901b1273eb7dcec6c7038760fdbee4128b88e097bc2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "acfa254be8d59ab9ead7641ecb34e0cb8f6b285de261914665508562dde5198e"
+        },
+        "nonvacuity": "At k = 3 and m = 0 the cycle has n = 7 sites, and both listed cubic factors contribute order seven in Example 9.2. The same k with m = 1 also tests a primary thickness greater than one.",
+        "preparer": "site-publication-d90877aa4c0cc094e6c4b4f01a8b99620bc5fe17",
+        "reviewer": "site-review-qhbGl_QMNcYcU-ZslSGF-9gzYd3CBwd98CJkNgCRSCg",
+        "source_sha256": "a8d7f63f8b6453eeb2864bd06cc63166b3107c1d3f27527f5c3adb7ff8c16896",
+        "target_digest": "23b169a6f0e81f4fc1295c0e605fe21fe14b4f932436597dc322f114d351c2b2"
+      },
       "source": {
         "authors": [
           "Ana Bojić"
@@ -34,7 +58,7 @@
         "revision": "d90877aa4c0cc094e6c4b4f01a8b99620bc5fe17",
         "sha256": "a8d7f63f8b6453eeb2864bd06cc63166b3107c1d3f27527f5c3adb7ff8c16896"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "23b169a6f0e81f4fc1295c0e605fe21fe14b4f932436597dc322f114d351c2b2"
     }
   }
