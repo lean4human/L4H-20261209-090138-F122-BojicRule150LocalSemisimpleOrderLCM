@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-090138-F122-BojicRule150LocalSemisimpleOrderLCM",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $k,m$ be nonnegative integers, set $q=2^k-1$ and $n=2^m q$, and assume $3\\nmid q$. Consider Rule 150 on a cycle of $n$ sites over $\\mathbb F_2$, with multiplier $G(X)=1+X+X^{n-1}$. For every distinct monic irreducible factor $f$ of $X^q-1$ other than $X+1$, let $R_f=\\mathbb F_2[X]/(f^{2^m})$ and write the image of $G$ in $R_f$ as $u_f(1+\\nu_f)$, where $u_f$ is the odd-order unit and $\\nu_f$ is nilpotent and reduces to zero modulo $f$. Write $m_f$ for the multiplicative order of $u_f$ in $R_f^\\times$.\n\nDoes $\\operatorname{lcm}_{f} m_f=q$ hold for every such $k,m$?",
+          "title": "Bojić’s local semisimple-order identity for Rule 150 with a Mersenne odd part",
+          "value": "The identity evaluates the odd factor in Bojić’s global order formula on the admissible Mersenne family. For $q>1$, it gives the exact maximal period $2^m q$ by Theorem 8.19."
+        },
+        "zh": {
+          "statement": "设 $k,m$ 为非负整数，令 $q=2^k-1$、$n=2^m q$，并假设 $3\\nmid q$。考虑 $\\mathbb F_2$ 上有 $n$ 个格点的环形规则 150，其乘子为 $G(X)=1+X+X^{n-1}$。对 $X^q-1$ 除 $X+1$ 外的每个不同的首一不可约因子 $f$，令 $R_f=\\mathbb F_2[X]/(f^{2^m})$，把 $G$ 在 $R_f$ 中的像分解为 $u_f(1+\\nu_f)$，其中 $u_f$ 是奇数阶单位，$\\nu_f$ 幂零且模 $f$ 为零。记 $u_f$ 在 $R_f^\\times$ 中的乘法阶为 $m_f$。\n\n是否对每组这样的 $k,m$ 都有 $\\operatorname{lcm}_{f} m_f=q$？",
+          "title": "Bojić 的规则 150 局部半单阶恒等式（奇数部分为梅森数）",
+          "value": "该恒等式确定了 Bojić 全局阶公式在满足可逆条件的梅森数族上的奇数因子。当 $q>1$ 时，代入定理 8.19 得到精确的最大周期 $2^m q$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ana Bojić"
+        ],
+        "locator": "arXiv:2611.33216v1, §2.3, p. 5, the paragraph beginning “Kaneko’s (6) result is, in this respect, an elementary special case,” specifically its sentence on lcm(m₂, …, mᵣ) for q = 2ᵏ − 1.",
+        "path": "README.md",
+        "prior_credit": "Ana Bojić posed the local identity in §2.3 and proved the global formula in Theorem 8.19. As reported in §2.2, Y. Kaneko had established the period bound on this family and its attainment for k = 3. Example 9.2 evaluates n = 7. TrureTuring’s semisimpleOrder_lcm proves the full local identity at the cited commit.",
+        "revision": "d90877aa4c0cc094e6c4b4f01a8b99620bc5fe17",
+        "sha256": "a8d7f63f8b6453eeb2864bd06cc63166b3107c1d3f27527f5c3adb7ff8c16896"
+      },
+      "state": "preparing",
+      "target_digest": "23b169a6f0e81f4fc1295c0e605fe21fe14b4f932436597dc322f114d351c2b2"
+    }
+  }
 }
